@@ -6,6 +6,21 @@ This roadmap outlines the step-by-step learning path to build a full-stack appli
 - Python backend processes the data and generates PDF or Excel files
 - User can download the generated file
 
+                    Next.js
+                       │
+                       ▼
+                ┌─────────────┐
+                │ Contact Form│
+                └──────┬──────┘
+                       │
+                       │ POST JSON
+                       ▼
+                 Python Backend
+                       │
+             ┌─────────┴─────────┐
+             ▼                   ▼
+          PDF File           Excel File
+
 ## Phase 1: Environment Setup & Fundamentals
 **Goal**: Prepare development environment and review core concepts
 - [ ] Install Node.js (v18+) and Python (v3.10+)
