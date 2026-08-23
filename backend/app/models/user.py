@@ -2,7 +2,7 @@
 from sqlalchemy import Column, Integer, String, Text
 
 # Import Base from our database configuration
-from .database import Base
+from ..database import Base
 
 
 # User class represents the "users" table
