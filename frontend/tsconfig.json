@@ -19,7 +19,9 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@/global/*": ["./app/components/global/*"],
+      "@/constants/*": ["./app/constants/*"]
     }
   },
   "include": [
