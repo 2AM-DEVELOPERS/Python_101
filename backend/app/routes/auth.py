@@ -4,7 +4,7 @@ from pwdlib import PasswordHash
 
 from ..database import get_db
 from ..models.user import User
-from ..schemas.user import UserCreate
+from ..schemas.user import UserCreate, UserLogin
 
 router = APIRouter(
     prefix="/auth",
@@ -18,10 +18,39 @@ password_hash = PasswordHash.recommended()
 
 
 @router.post("/login")
-def login():
+def login(
+    user: UserLogin,
+    db: Session = Depends(get_db)
+):
+    valid_email = (
+        db.query(User)
+        .filter(User.email == user.email)
+        .first()
+    )
+    valid_password = (
+        valid_email
+        and password_hash.verify(user.password, valid_email.password)
+    )
+    if not valid_email:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid email"
+        )
+    if not valid_password:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid password"
+        )
+    current_user ={
+            "id": valid_email.id,
+            "name": valid_email.name,
+            "email": valid_email.email,
+            "address": valid_email.address
+    }
     # Login logic will go here later
     return {
-        "message": "Login endpoint"
+        "message": "Login endpoint",
+        "user": current_user
     }
 
 @router.post("/create-user")
